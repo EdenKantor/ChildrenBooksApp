@@ -1,30 +1,27 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
+// Unit tests for the form validators. These are pure functions, so they run
+// without Firebase. (The app itself uses no automated test suite per the spec;
+// this keeps `flutter test` green and documents the validation rules.)
 
-import 'package:flutter/material.dart';
+import 'package:children_books_app/utils/validators.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:children_books_app/main.dart';
-
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  group('emailError', () {
+    test('rejects empty', () => expect(emailError(''), isNotNull));
+    test('rejects malformed', () => expect(emailError('not-an-email'), isNotNull));
+    test('accepts valid', () => expect(emailError('a@b.com'), isNull));
+  });
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+  group('passwordError', () {
+    test('rejects empty', () => expect(passwordError(''), isNotNull));
+    test('rejects < 6 chars', () => expect(passwordError('12345'), isNotNull));
+    test('accepts >= 6 chars', () => expect(passwordError('123456'), isNull));
+  });
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
-
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+  group('confirmPasswordError', () {
+    test('rejects mismatch',
+        () => expect(confirmPasswordError('abcdef', 'abcxyz'), isNotNull));
+    test('accepts match',
+        () => expect(confirmPasswordError('abcdef', 'abcdef'), isNull));
   });
 }
