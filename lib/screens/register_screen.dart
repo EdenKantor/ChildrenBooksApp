@@ -4,6 +4,11 @@ import 'package:flutter/material.dart';
 import '../services/auth_service.dart';
 import '../utils/validators.dart';
 
+/// Account-creation screen (email + password + confirmation).
+///
+/// On success it pops back to the login route so the [AuthGate] takes over and
+/// routes to the home screen. Validation and Firebase error handling mirror the
+/// login screen.
 class RegisterScreen extends StatefulWidget {
   const RegisterScreen({super.key});
 
