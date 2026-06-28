@@ -16,6 +16,7 @@ Future<void> main() async {
   runApp(const KidsBooksApp());
 }
 
+/// Root application widget: Material 3 theme + [AuthGate] as the home.
 class KidsBooksApp extends StatelessWidget {
   const KidsBooksApp({super.key});
 

@@ -5,6 +5,13 @@ import '../services/auth_service.dart';
 import '../utils/validators.dart';
 import 'register_screen.dart';
 
+/// Email/password sign-in screen.
+///
+/// On success it does not navigate itself: the [AuthGate] auth-state stream
+/// emits a signed-in user and swaps the app to the home screen. Inputs are
+/// validated client-side (see `utils/validators.dart`) and Firebase errors are
+/// mapped to friendly messages via [AuthService.messageFromCode] and shown in a
+/// SnackBar.
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
 

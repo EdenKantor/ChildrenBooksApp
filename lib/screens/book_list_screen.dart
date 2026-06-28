@@ -7,6 +7,14 @@ import '../utils/format_visuals.dart';
 import '../widgets/book_list_tile.dart';
 import 'upload_dialog.dart';
 
+/// Lists the books for one ([ageGroup], [format]) pair via a live Firestore
+/// stream.
+///
+/// Each row offers a simulated download (GET -> animated progress with a stop
+/// button -> OPEN) backed by [DownloadService], and the screen has an
+/// "Upload Book" action pre-filled with this list's age group and format. The
+/// stream is created once in [State] (see `_booksStream`) so it is not rebuilt
+/// on every `build`.
 class BookListScreen extends StatefulWidget {
   final String ageGroup;
   final String format;

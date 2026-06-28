@@ -6,6 +6,11 @@ import '../utils/format_visuals.dart';
 import '../widgets/age_format_card.dart';
 import 'book_list_screen.dart';
 
+/// Landing screen after sign-in ("Choose your child's age").
+///
+/// Shows a 3x2 grid of age-group x format cards (Word on the left column, PDF on
+/// the right) that each open a [BookListScreen], plus a logout action. Seeds the
+/// 12 built-in catalog entries on the first authenticated launch (idempotent).
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
 

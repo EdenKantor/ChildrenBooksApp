@@ -7,6 +7,26 @@ Uses **Firebase Auth** (login) and **Firestore** (catalog). It deliberately does
 **not** use Firebase Storage — book files are bundled assets, "download" is
 simulated into local storage, and uploaded files are kept on-device by design.
 
+## Tech stack
+
+- **Flutter** (Material 3) / **Dart**
+- **Firebase Auth** — email/password login
+- **Cloud Firestore** — book catalog / metadata
+- `path_provider`, `open_filex`, `file_picker` — local storage, opening files, upload picking
+- State management: plain `StatefulWidget` + `setState` with small service classes
+  (`AuthService`, `BookRepository`, `DownloadService`)
+
+## Design note — why no Firebase Storage
+
+Cloud Storage for Firebase requires the paid Blaze plan, so this app stays on the
+free Spark plan: the **catalog** lives in Firestore and **login** uses Firebase
+Auth, while the **book files are bundled app assets**. "Download" (GET) is
+*simulated* — it animates a progress ring and copies the bundled file into the
+device's local storage; "OPEN" opens that local copy. Uploaded files are stored
+**locally on the device** (only their metadata is written to Firestore), so an
+uploaded book opens on the device that created it; the 6 built-in books work
+everywhere.
+
 ## Quick start
 
 > Full step-by-step instructions (including the required interactive Firebase
