@@ -15,6 +15,9 @@ class AgeFormatCard extends StatelessWidget {
     required this.onTap,
   });
 
+  /// Age image path: ageGroup `0-4` -> `assets/ages/ages_0_4.png`.
+  String _ageImage() => 'assets/ages/ages_${ageGroup.replaceAll('-', '_')}.png';
+
   @override
   Widget build(BuildContext context) {
     final color = formatColor(format);
@@ -24,27 +27,48 @@ class AgeFormatCard extends StatelessWidget {
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       child: InkWell(
         onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 12),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(formatIcon(format), size: 40, color: color),
-              const SizedBox(height: 10),
-              Text(
-                'Ages $ageGroup',
-                style: Theme.of(context)
-                    .textTheme
-                    .titleMedium
-                    ?.copyWith(fontWeight: FontWeight.bold),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(12, 12, 12, 0),
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(12),
+                child: AspectRatio(
+                  aspectRatio: 16 / 10,
+                  child: Image.asset(
+                    _ageImage(),
+                    fit: BoxFit.cover,
+                    errorBuilder: (_, _, _) => Container(
+                      color: color.withValues(alpha: 0.12),
+                      alignment: Alignment.center,
+                      child: Icon(formatIcon(format), size: 36, color: color),
+                    ),
+                  ),
+                ),
               ),
-              const SizedBox(height: 2),
-              Text(
-                formatLabel(format),
-                style: TextStyle(color: color, fontWeight: FontWeight.w600),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(12, 10, 12, 14),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    'Ages $ageGroup',
+                    style: Theme.of(context)
+                        .textTheme
+                        .titleMedium
+                        ?.copyWith(fontWeight: FontWeight.bold),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    formatLabel(format),
+                    style: TextStyle(color: color, fontWeight: FontWeight.w600),
+                  ),
+                ],
               ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );
