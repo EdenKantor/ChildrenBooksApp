@@ -33,10 +33,11 @@ class DefaultFirebaseOptions {
   }
 
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'REPLACE_ME__RUN_FLUTTERFIRE_CONFIGURE',
-    appId: '1:000000000000:android:0000000000000000000000',
-    messagingSenderId: '000000000000',
-    projectId: 'replace-me',
-    storageBucket: 'replace-me.appspot.com',
+    apiKey: 'AIzaSyDW2TsixtJ-Im18TXkCoe0XAIuu8vIUYYI',
+    appId: '1:1056114461056:android:f60d9cfbdd2c48b3ec1965',
+    messagingSenderId: '1056114461056',
+    projectId: 'childernbooksapp',
+    storageBucket: 'childernbooksapp.firebasestorage.app',
   );
+
 }

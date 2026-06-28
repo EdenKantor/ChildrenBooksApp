@@ -1,0 +1,25 @@
+{
+  "firestore": {
+    "rules": "firestore.rules",
+    "indexes": "firestore.indexes.json"
+  },
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "childernbooksapp",
+          "appId": "1:1056114461056:android:f60d9cfbdd2c48b3ec1965",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "childernbooksapp",
+          "configurations": {
+            "android": "1:1056114461056:android:f60d9cfbdd2c48b3ec1965"
+          }
+        }
+      }
+    }
+  }
+}
