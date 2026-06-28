@@ -120,17 +120,38 @@ class _BookListTileState extends State<BookListTile> {
     return palette[widget.book.title.hashCode.abs() % palette.length];
   }
 
+  /// Cover image path derived from the asset base name:
+  /// `book3.pdf` -> `assets/covers/book3.png`.
+  String _coverAsset() {
+    final name = widget.book.assetName;
+    final dot = name.lastIndexOf('.');
+    final base = dot >= 0 ? name.substring(0, dot) : name;
+    return 'assets/covers/$base.png';
+  }
+
+  /// Shown for uploaded books or any missing cover.
+  Widget _fallbackThumb() {
+    return Container(
+      width: 44,
+      height: 60,
+      color: _leadingColor(),
+      alignment: Alignment.center,
+      child: const Icon(Icons.menu_book, color: Colors.white),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return ListTile(
-      leading: Container(
-        width: 44,
-        height: 44,
-        decoration: BoxDecoration(
-          color: _leadingColor(),
-          borderRadius: BorderRadius.circular(10),
+      leading: ClipRRect(
+        borderRadius: BorderRadius.circular(6),
+        child: Image.asset(
+          _coverAsset(),
+          width: 44,
+          height: 60,
+          fit: BoxFit.cover,
+          errorBuilder: (_, _, _) => _fallbackThumb(),
         ),
-        child: const Icon(Icons.menu_book, color: Colors.white),
       ),
       title: Text(widget.book.title),
       subtitle: widget.book.isUpload ? const Text('Uploaded') : null,
