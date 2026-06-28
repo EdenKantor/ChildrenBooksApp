@@ -1,5 +1,5 @@
 // Client-side form validators. Each returns `null` when valid, or a short
-// human-readable message when invalid — the shape `TextFormField.validator`
+// message when invalid — the shape `TextFormField.validator`
 // expects.
 
 final RegExp _emailRegex = RegExp(r'^[\w.+-]+@[\w-]+\.[\w.-]+$');

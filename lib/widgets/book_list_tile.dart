@@ -167,23 +167,30 @@ class _BookListTileState extends State<BookListTile> {
           child: const Text('GET'),
         );
       case _RowState.downloading:
-        return Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            SizedBox(
-              width: 24,
-              height: 24,
-              child: CircularProgressIndicator(
-                value: _progress,
-                strokeWidth: 3,
+        // Stop square centered inside the progress ring; the whole control is
+        // tappable to cancel the download.
+        return Tooltip(
+          message: 'Cancel download',
+          child: InkWell(
+            onTap: _cancelDownload,
+            customBorder: const CircleBorder(),
+            child: SizedBox(
+              width: 36,
+              height: 36,
+              child: Stack(
+                alignment: Alignment.center,
+                children: [
+                  Positioned.fill(
+                    child: CircularProgressIndicator(
+                      value: _progress,
+                      strokeWidth: 3,
+                    ),
+                  ),
+                  const Icon(Icons.stop, size: 14),
+                ],
               ),
             ),
-            IconButton(
-              icon: const Icon(Icons.stop, size: 20),
-              tooltip: 'Cancel download',
-              onPressed: _cancelDownload,
-            ),
-          ],
+          ),
         );
       case _RowState.downloaded:
         return TextButton(
