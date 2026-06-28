@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1056114461056",
+    "project_id": "childernbooksapp",
+    "storage_bucket": "childernbooksapp.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1056114461056:android:f60d9cfbdd2c48b3ec1965",
+        "android_client_info": {
+          "package_name": "com.example.children_books_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDW2TsixtJ-Im18TXkCoe0XAIuu8vIUYYI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
