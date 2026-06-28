@@ -71,7 +71,7 @@ the paid Blaze plan). Instead, per the course guidance:
 
 **Tech stack**
 
-- **Flutter** (Material 3) / **Dart**
+- **Flutter** / **Dart**
 - **Firebase Authentication** — email/password login
 - **Cloud Firestore** — book catalog / metadata
 - `path_provider`, `open_filex`, `file_picker` — local storage, opening files, upload picking
