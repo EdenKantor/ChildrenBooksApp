@@ -1,75 +1,101 @@
-# Children's Books App (Flutter + Firebase)
+# Children's Books App
 
 A Flutter **Android** app for browsing, "downloading", and uploading children's
-books by **age group** (0–4, 4–8, 8–12) and **format** (Word `.docx` / PDF).
+books, organized by **age group** (0–4, 4–8, 8–12) and **format** (Word `.docx` /
+PDF). Each of the six built-in stories exists as both a `.docx` and a `.pdf`.
+Login and registration use **Firebase Authentication**, and the book catalog
+lives in **Cloud Firestore**.
 
-Uses **Firebase Auth** (login) and **Firestore** (catalog). It deliberately does
-**not** use Firebase Storage — book files are bundled assets, "download" is
-simulated into local storage, and uploaded files are kept on-device by design.
+## Prerequisites
 
-## Tech stack
+- **Flutter SDK** installed (check with `flutter doctor`).
+- An **Android device or emulator with internet access** — Authentication and
+  Firestore are cloud services, so the app needs a connection to work.
+
+## Installation & Run
+
+```bash
+git clone https://github.com/EdenKantor/ChildrenBooksApp.git
+cd ChildrenBooksApp
+flutter pub get
+flutter run
+```
+
+Firebase is **already configured and committed** (`lib/firebase_options.dart`
+and `android/app/google-services.json`), so there is **no Firebase setup to do** —
+just run the app on a connected device/emulator with internet.
+
+## Login
+
+A ready-to-use account is provided:
+
+- **Email:** `examiner@kidsbooks.com`
+- **Password:** `Test123!`
+
+You can also tap **Register** to create your own account (email + password). The
+form validates the email format and that the password is at least 6 characters.
+
+## Usage
+
+1. **Log in** with the account above (or register a new one).
+2. On the **Home** screen ("Choose your child's age"), tap a card. The **left**
+   column is **Word**, the **right** column is **PDF**; the icons at the top are
+   the format headers.
+3. In the **book list**, tap **GET** to start a (simulated) download. A progress
+   ring animates with a **stop** button to cancel it.
+4. When the download finishes the button becomes **OPEN**; tap it to view the
+   file. Files open in the device's **default viewer app**, so a PDF / Word
+   viewer must be installed.
+5. Tap **Upload Book** to add your own `.pdf` / `.docx` to the current list:
+   pick a file, enter a title, and confirm — the new book appears immediately,
+   already showing **OPEN**.
+6. Tap the **logout** icon (top-right of Home) to sign out.
+
+Input is validated with clear feedback: empty/invalid email or short password
+show inline messages, wrong credentials show "Email or password is incorrect,"
+and a failed download/open/upload shows a short message.
+
+## Design notes & tech stack
+
+This app intentionally **does not use Firebase Storage** (Cloud Storage requires
+the paid Blaze plan). Instead, per the course guidance:
+
+- **Cloud Firestore** holds the **book catalog / metadata**.
+- **Firebase Authentication** handles **login / registration**.
+- The **book files are bundled as app assets**. "Download" (GET) is *simulated* —
+  it animates a progress ring and copies the bundled file into the device's local
+  storage; "OPEN" opens that local copy.
+- **Uploaded files are stored locally on the device** (only their metadata goes
+  to Firestore), so an uploaded book opens on the device that created it. The six
+  built-in books work on any device.
+
+**Tech stack**
 
 - **Flutter** (Material 3) / **Dart**
-- **Firebase Auth** — email/password login
+- **Firebase Authentication** — email/password login
 - **Cloud Firestore** — book catalog / metadata
 - `path_provider`, `open_filex`, `file_picker` — local storage, opening files, upload picking
 - State management: plain `StatefulWidget` + `setState` with small service classes
   (`AuthService`, `BookRepository`, `DownloadService`)
 
-## Design note — why no Firebase Storage
-
-Cloud Storage for Firebase requires the paid Blaze plan, so this app stays on the
-free Spark plan: the **catalog** lives in Firestore and **login** uses Firebase
-Auth, while the **book files are bundled app assets**. "Download" (GET) is
-*simulated* — it animates a progress ring and copies the bundled file into the
-device's local storage; "OPEN" opens that local copy. Uploaded files are stored
-**locally on the device** (only their metadata is written to Firestore), so an
-uploaded book opens on the device that created it; the 6 built-in books work
-everywhere.
-
-## Quick start
-
-> Full step-by-step instructions (including the required interactive Firebase
-> setup and the examiner login) are in **[USER_GUIDE.md](USER_GUIDE.md)**.
-
-```powershell
-# 1. Connect your own Firebase project (interactive — needs a browser login)
-npm install -g firebase-tools
-dart pub global activate flutterfire_cli
-firebase login
-flutterfire configure          # select your project + the Android platform
-
-# 2. Run
-flutter pub get
-flutter run
-```
-
-`flutterfire configure` generates `lib/firebase_options.dart` (the version in
-the repo is a placeholder) and wires the Android Gradle config.
-
-## Examiner login
-
-- **Email:** `examiner@kidsbooks.com`
-- **Password:** `Test123!`
-
-(Create this user in **Firebase Console → Authentication → Users**, and enable
-**Email/Password** sign-in first.)
-
-## Structure
+## Project structure
 
 ```
 lib/
-  main.dart                  # Firebase init + AuthGate (auth-state routing)
+  main.dart                       # Firebase init + AuthGate (auth-state routing)
   models/book.dart
-  data/book_repository.dart  # Firestore queries
-  data/seed.dart             # one-time 12-book catalog seed (idempotent)
+  data/book_repository.dart       # Firestore queries
+  data/seed.dart                  # one-time 12-book catalog seed (idempotent)
   services/auth_service.dart
   services/download_service.dart  # simulated download + local file resolution
   utils/validators.dart
   utils/format_visuals.dart
-  screens/                   # login, register, home, book_list, upload_dialog
-  widgets/                   # age_format_card, book_list_tile
-assets/books/                # the 12 bundled book files (replace placeholders)
+  screens/                        # login, register, home, book_list, upload_dialog
+  widgets/                        # age_format_card, book_list_tile
+assets/
+  books/                          # the 12 bundled book files
+  covers/                         # book cover thumbnails
+  ages/                           # age-group images for the home cards
 firestore.rules
 firestore.indexes.json
 ```
